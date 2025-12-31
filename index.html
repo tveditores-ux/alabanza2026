@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Celebramos a Cristo · Playlist 2026</title>
+<style>
+:root{
+--accent1:#d6b35a;
+--accent2:#b9953e;
+--txt:rgba(255,255,255,.92);
+--muted:rgba(255,255,255,.72);
+--glass:rgba(0,0,0,.26);
+--stroke:rgba(255,255,255,.14);
+--shadow:0 18px 60px rgba(0,0,0,.62);
+--btnSize:58px;
+--btnGap:14px;
+--bottomPad:24px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+background:#050812;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+display:grid;
+place-items:center;
+}
+.phone{
+width:min(420px,94vw);
+height:min(860px,96vh);
+border-radius:28px;
+overflow:hidden;
+position:relative;
+box-shadow:var(--shadow);
+border:1px solid rgba(255,255,255,.10);
+background:#000;
+}
+.bg{
+position:absolute;
+inset:0;
+background:url("bg.jpg") center/cover no-repeat;
+transform:scale(1.01);
+}
+.veil{
+position:absolute;
+inset:0;
+background:
+radial-gradient(ellipse at center, rgba(0,0,0,.08), rgba(0,0,0,.34)),
+linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.22));
+pointer-events:none;
+}
+.status{
+position:absolute;
+left:16px;
+right:16px;
+bottom:calc(var(--bottomPad) + var(--btnSize) + 46px);
+text-align:center;
+color:var(--txt);
+font-size:12px;
+letter-spacing:.2px;
+text-shadow:0 8px 18px rgba(0,0,0,.55);
+opacity:.95;
+pointer-events:none;
+}
+.status .track{
+margin-top:6px;
+font-weight:900;
+font-size:14px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+.progress{
+position:absolute;
+left:18px;
+right:18px;
+bottom:calc(var(--bottomPad) + var(--btnSize) + 20px);
+height:10px;
+border-radius:999px;
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.10);
+overflow:hidden;
+cursor:pointer;
+}
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg, var(--accent1), rgba(255,255,255,.65));
+}
+.timeRow{
+position:absolute;
+left:18px;
+right:18px;
+bottom:calc(var(--bottomPad) + var(--btnSize) - 4px);
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:12px;
+font-variant-numeric:tabular-nums;
+text-shadow:0 8px 18px rgba(0,0,0,.55);
+pointer-events:none;
+}
+.controls{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:var(--bottomPad);
+display:flex;
+gap:var(--btnGap);
+align-items:center;
+padding:10px 12px;
+border-radius:999px;
+background:var(--glass);
+border:1px solid var(--stroke);
+backdrop-filter:blur(10px);
+}
+.btn{
+width:var(--btnSize);
+height:var(--btnSize);
+border-radius:999px;
+border:1px solid rgba(255,255,255,.18);
+background:rgba(0,0,0,.22);
+display:grid;
+place-items:center;
+cursor:pointer;
+transition:transform .08s ease, filter .15s ease, background .15s ease;
+user-select:none;
+-webkit-tap-highlight-color:transparent;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.96)}
+.btn.primary{
+background:linear-gradient(180deg, rgba(214,179,90,.98), rgba(185,149,62,.98));
+border-color:rgba(255,255,255,.12);
+}
+.play{
+width:0;
+height:0;
+border-top:11px solid transparent;
+border-bottom:11px solid transparent;
+border-left:18px solid rgba(10,12,20,.92);
+margin-left:3px;
+}
+.pause{
+width:18px;
+height:22px;
+display:flex;
+gap:6px;
+}
+.pause span{
+width:6px;
+height:22px;
+background:rgba(255,255,255,.90);
+border-radius:2px;
+}
+.stop{
+width:18px;
+height:18px;
+background:rgba(255,255,255,.90);
+border-radius:3px;
+}
+.is-playing .btn.primary{
+animation:pulse 1.25s infinite ease-in-out;
+}
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(214,179,90,.35)}
+70%{box-shadow:0 0 0 14px rgba(214,179,90,0)}
+100%{box-shadow:0 0 0 0 rgba(214,179,90,0)}
+}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+<div class="bg" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="status">
+<span id="state">Lista</span>
+<div class="track" id="trackName">Toca Play para iniciar</div>
+</div>
+
+<div class="progress" id="progress" aria-label="Progreso">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="timeRow">
+<div id="tCur">0:00</div>
+<div id="tDur">0:00</div>
+</div>
+
+<div class="controls" aria-label="Controles">
+<div class="btn primary" id="btnPlay" title="Play">
+<div class="play" aria-hidden="true"></div>
+</div>
+<div class="btn" id="btnPause" title="Pausa">
+<div class="pause" aria-hidden="true"><span></span><span></span></div>
+</div>
+<div class="btn" id="btnStop" title="Stop">
+<div class="stop" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+
+<script>
+const PLAYLIST=[
+{title:"Playlist fin de año LBNC",url:"playlist.mp3"}
+];
+
+const phone=document.getElementById("phone");
+const stateEl=document.getElementById("state");
+const trackNameEl=document.getElementById("trackName");
+const btnPlay=document.getElementById("btnPlay");
+const btnPause=document.getElementById("btnPause");
+const btnStop=document.getElementById("btnStop");
+const progress=document.getElementById("progress");
+const bar=document.getElementById("bar");
+const tCur=document.getElementById("tCur");
+const tDur=document.getElementById("tDur");
+
+const audio=new Audio();
+audio.preload="metadata";
+let idx=0;
+
+function fmt(sec){
+if(!isFinite(sec)||sec<0)return"0:00";
+const m=Math.floor(sec/60);
+const s=Math.floor(sec%60);
+return m+":"+String(s).padStart(2,"0");
+}
+function setState(txt){stateEl.textContent=txt;}
+function setTrack(txt){trackNameEl.textContent=txt;}
+
+function load(i){
+idx=Math.max(0,Math.min(i,PLAYLIST.length-1));
+const t=PLAYLIST[idx];
+audio.src=t.url;
+setTrack(t.title);
+}
+
+function play(){
+if(!PLAYLIST.length){
+setState("Sin lista");
+setTrack("Pega canciones en PLAYLIST");
+return;
+}
+if(!audio.src)load(0);
+audio.play().then(()=>{
+phone.classList.add("is-playing");
+setState("Sonando");
+}).catch(()=>{
+setState("Toca Play");
+});
+}
+function pause(){
+audio.pause();
+phone.classList.remove("is-playing");
+setState("Pausado");
+}
+function stop(){
+audio.pause();
+audio.currentTime=0;
+phone.classList.remove("is-playing");
+setState("Detenido");
+}
+
+btnPlay.addEventListener("click",play);
+btnPause.addEventListener("click",pause);
+btnStop.addEventListener("click",stop);
+
+audio.addEventListener("loadedmetadata",()=>{
+tDur.textContent=fmt(audio.duration);
+});
+
+audio.addEventListener("timeupdate",()=>{
+tCur.textContent=fmt(audio.currentTime);
+const dur=audio.duration||0;
+const pct=dur?(audio.currentTime/dur)*100:0;
+bar.style.width=Math.min(100,Math.max(0,pct))+"%";
+});
+
+progress.addEventListener("click",(ev)=>{
+if(!isFinite(audio.duration)||audio.duration<=0)return;
+const rect=progress.getBoundingClientRect();
+const x=ev.clientX-rect.left;
+const pct=x/rect.width;
+audio.currentTime=pct*audio.duration;
+});
+
+audio.addEventListener("ended",()=>{
+if(!PLAYLIST.length)return;
+idx=(idx+1)%PLAYLIST.length;
+load(idx);
+play();
+});
+
+if(PLAYLIST.length){
+setState("Lista");
+setTrack("Toca Play para iniciar");
+}else{
+setState("Sin lista");
+setTrack("Pega canciones en PLAYLIST");
+}
+</script>
+</body>
+</html>
